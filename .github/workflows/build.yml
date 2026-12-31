@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   build:
@@ -23,27 +24,20 @@ jobs:
           cache: maven
 
       - name: Build with Maven
-        id: build
-        run: |
-          set +e
-          mvn -B clean package > build.log 2>&1
-          code=$?
-          echo "exit=$code" >> build.log
-          echo "code=$code" >> "$GITHUB_OUTPUT"
-          tail -n 80 build.log
-          exit $code
+        run: mvn -B clean package > build.log 2>&1 || (tail -n 120 build.log; exit 1)
 
-      - name: Save build log
-        if: always()
+      - name: Report failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin
-          git checkout -B ci-log
-          cp build.log ci-build.log
-          git add ci-build.log
-          git commit -m "ci: derleme kaydi" || true
-          git push -f origin ci-log
+          {
+            echo "Derleme hatasi (run #${{ github.run_number }}, commit ${{ github.sha }}):"
+            echo '```'
+            grep -nE "^\\[ERROR\\]|error:|exit=" build.log | head -n 70
+            echo '```'
+          } > /tmp/report.md
+          gh issue create --repo "${{ github.repository }}" --title "Derleme hatasi #${{ github.run_number }}" --body-file /tmp/report.md || true
 
       - name: Upload jar artifact
         if: success()
