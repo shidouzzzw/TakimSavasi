@@ -1,0 +1,130 @@
+# TakimSavasi - Takim Ayarlari
+# Her takim kendi bolumunden okunur. Bir takimda yaptigin degisiklik diger takimi ETKILEMEZ.
+# Yeni takim eklemek istersen ayni yapida yeni bir bolum ekleyebilirsin (menu-slot farkli olsun).
+#
+# rutbeler: Her takimin rutbeleri ayridir. Bir takimda olmayan rutbe diger takimda gecerli degildir.
+#   oncelik: yuksek olan daha ust rutbedir. Ust rutbeler alt rutbeleri degistirebilir.
+#   takimi-topla: bu rutbe /topla kullanabilir mi
+#   rutbe-ver: bu rutbe /rutbe ile alt rutbe verebilir mi
+kirmizi:
+  gorunen-ad: "&cKIRMIZI"
+  kisa-etiket: "KIRMIZI"
+  renk: "RED"
+  glow: true
+  glow-var: true
+  dost-atesi: false
+  tac: true
+  tac-oneki: "&6♛ "
+  max-uye: 20
+  lider-rutbe: "lider"
+  menu-slot: 11
+  warp-ad: "kirmizi"
+  spawn: "world,50.5,65,0.5,90,0"
+  secim-item:
+    malzeme: "RED_BANNER"
+    desenler:
+      - "STRIPE_TOP:WHITE"
+      - "BORDER:BLACK"
+    isim: "&c&lKIRMIZI TAKIM"
+    aciklama:
+      - "&7Uye: &f{uye}&7/&f{max}"
+      - "&7Lider: &f{lider}"
+      - "&7Glow: &f{glow}"
+      - "&7Dost atesi: &f{dost-atesi}"
+      - ""
+      - "&eSecmek icin tikla!"
+  menu-bayrak:
+    malzeme: "RED_BANNER"
+    desenler:
+      - "STRIPE_TOP:WHITE"
+      - "BORDER:BLACK"
+    isim: "&c&lKIRMIZI BAYRAK"
+  menu-aciklama:
+    - "&7Uye: &f{uye}&7/&f{max}"
+    - "&7Lider: &f{lider}"
+    - "&7Glow: &f{glow}  &7Dost atesi: &f{dost-atesi}"
+    - "&7Tac: &f{tac}"
+    - "&7Warp: &f{warp}"
+  chat-formati: "&c(KIRMIZI) {rutbe}{tac}{oyuncu}&f: {mesaj}"
+  isim-formati: "&c{oyuncu}"
+  varsayilan-rutbe: "uye"
+  rutbeler:
+    lider:
+      ad: "Lider"
+      onek: "&4&l[LIDER] &c"
+      oncelik: 100
+      takimi-topla: true
+      rutbe-ver: true
+    yardimci:
+      ad: "Yardimci"
+      onek: "&c[YARDIMCI] &r"
+      oncelik: 50
+      takimi-topla: true
+      rutbe-ver: false
+    uye:
+      ad: "Uye"
+      onek: "&7[UYE] &r"
+      oncelik: 10
+      takimi-topla: false
+      rutbe-ver: false
+mavi:
+  gorunen-ad: "&9MAVİ"
+  kisa-etiket: "MAVİ"
+  renk: "BLUE"
+  glow: true
+  glow-var: true
+  dost-atesi: false
+  tac: true
+  tac-oneki: "&6♛ "
+  max-uye: 20
+  lider-rutbe: "lider"
+  menu-slot: 15
+  warp-ad: "mavi"
+  spawn: "world,-50.5,65,0.5,-90,0"
+  secim-item:
+    malzeme: "BLUE_BANNER"
+    desenler:
+      - "STRIPE_TOP:WHITE"
+      - "BORDER:BLACK"
+    isim: "&9&lMAVİ TAKIM"
+    aciklama:
+      - "&7Uye: &f{uye}&7/&f{max}"
+      - "&7Lider: &f{lider}"
+      - "&7Glow: &f{glow}"
+      - "&7Dost atesi: &f{dost-atesi}"
+      - ""
+      - "&eSecmek icin tikla!"
+  menu-bayrak:
+    malzeme: "BLUE_BANNER"
+    desenler:
+      - "STRIPE_TOP:WHITE"
+      - "BORDER:BLACK"
+    isim: "&9&lMAVİ BAYRAK"
+  menu-aciklama:
+    - "&7Uye: &f{uye}&7/&f{max}"
+    - "&7Lider: &f{lider}"
+    - "&7Glow: &f{glow}  &7Dost atesi: &f{dost-atesi}"
+    - "&7Tac: &f{tac}"
+    - "&7Warp: &f{warp}"
+  chat-formati: "&9(MAVİ) {rutbe}{tac}{oyuncu}&f: {mesaj}"
+  isim-formati: "&9{oyuncu}"
+  varsayilan-rutbe: "uye"
+  rutbeler:
+    lider:
+      ad: "Lider"
+      onek: "&1&l[LIDER] &9"
+      oncelik: 100
+      takimi-topla: true
+      rutbe-ver: true
+    yardimci:
+      ad: "Yardimci"
+      onek: "&9[YARDIMCI] &r"
+      oncelik: 50
+      takimi-topla: true
+      rutbe-ver: true
+    uye:
+      ad: "Uye"
+      onek: "&7[UYE] &r"
+      oncelik: 10
+      takimi-topla: false
+      rutbe-ver: false

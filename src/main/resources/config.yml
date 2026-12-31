@@ -1,0 +1,67 @@
+# TakimSavasi - Genel Ayarlar
+# Takimlara ozel TUM ayarlar (renk, glow, dost atesi, tac, bayrak, rutbeler, chat, warp, spawn)
+# teams.yml dosyasindadir. Her takim sadece kendi bolumunden okunur; ayarlar karismaz.
+giris:
+  zorunlu: true
+  baslangic-dunyasi: "lobi"
+  lobi-olustur: true
+  lobi-konum: "lobi,0.5,66,0.5,0,0"
+  lobi-platform-yaricap: 8
+  lobi-platform-yuksekligi: 65
+  lobi-koruma: true
+  sifre-min-uzunluk: 4
+  sifre-max-uzunluk: 32
+  lobide-hasar-kapali: true
+  lobi-aclik-kapali: true
+takim:
+  menu-basligi: "&8Takim Sec"
+  takim-menusu-basligi: "&8Takim Menusu"
+  menu-cam: "GRAY_STAINED_GLASS_PANE"
+  dost-atesi-varsayilan: false
+  glow-varsayilan: true
+sohbet:
+  varsayilan-format: "&7{oyuncu}&f: {mesaj}"
+duello:
+  davet-suresi-saniye: 60
+  hazir-suresi-saniye: 120
+  geri-sayim-saniye: 5
+  max-sure-saniye: 300
+  kazanan-donus-saniye: 3
+  dunya: "duello"
+  arena-olustur: true
+  arena-yaricap: 12
+  arena-yukseklik: 65
+  arena-spawn1: "duello,0.5,65,-8.5,0,0"
+  arena-spawn2: "duello,0.5,65,8.5,180,0"
+  kaybeden-esyalari-kazanana: true
+  odul-esyalari:
+    - "GOLDEN_APPLE:2"
+    - "DIAMOND:1"
+  odul-komutlari:
+    - "say %oyuncu% bir duello kazandi!"
+gorevler:
+  gunluk:
+    - id: "duello-kazan"
+      tur: "DUELLO_KAZAN"
+      ad: "&eDuello Ustaligi"
+      aciklama: "Bugun 1 duello kazan"
+      hedef: 1
+      ikon: "DIAMOND_SWORD"
+      odul-esyalari:
+        - "DIAMOND:1"
+    - id: "oyuncu-oldur"
+      tur: "OYUNCU_OLDUR"
+      ad: "&cSavasci"
+      aciklama: "Bugun 3 oyuncu oldur"
+      hedef: 3
+      ikon: "IRON_SWORD"
+      odul-esyalari:
+        - "GOLDEN_APPLE:2"
+    - id: "duello-oyna"
+      tur: "DUELLO_OYNA"
+      ad: "&bMeydan Okuyan"
+      aciklama: "Bugun 1 duello oyna"
+      hedef: 1
+      ikon: "SHIELD"
+      odul-esyalari:
+        - "IRON_INGOT:4"
