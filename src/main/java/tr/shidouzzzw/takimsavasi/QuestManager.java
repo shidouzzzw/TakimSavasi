@@ -57,25 +57,31 @@ public class QuestManager {
     public void loadDefs() {
         quests.clear();
         List<Map<?, ?>> list = plugin.getConfig().getMapList("gorevler.gunluk");
-        for (Map<?, ?> map : list) {
+        for (Map<?, ?> entry : list) {
             try {
-                String id = String.valueOf(map.get("id")).toLowerCase(Locale.ROOT);
-                QuestType type = QuestType.valueOf(String.valueOf(map.get("tur")).toUpperCase(Locale.ROOT));
-                String name = String.valueOf(map.getOrDefault("ad", id));
-                String description = String.valueOf(map.getOrDefault("aciklama", ""));
+                Object idObj = entry.get("id");
+                if (idObj == null) continue;
+                String id = String.valueOf(idObj).toLowerCase(Locale.ROOT);
+                QuestType type = QuestType.valueOf(String.valueOf(entry.get("tur")).toUpperCase(Locale.ROOT));
+                Object nameObj = entry.get("ad");
+                String name = nameObj == null ? id : String.valueOf(nameObj);
+                Object descObj = entry.get("aciklama");
+                String description = descObj == null ? "" : String.valueOf(descObj);
                 int target = 1;
-                Object targetObj = map.get("hedef");
+                Object targetObj = entry.get("hedef");
                 if (targetObj instanceof Number num) target = Math.max(1, num.intValue());
-                Material icon = Material.matchMaterial(String.valueOf(map.getOrDefault("ikon", "PAPER")).toUpperCase(Locale.ROOT));
+                Object iconObj = entry.get("ikon");
+                String iconRaw = iconObj == null ? "PAPER" : String.valueOf(iconObj);
+                Material icon = Material.matchMaterial(iconRaw.toUpperCase(Locale.ROOT));
                 if (icon == null) icon = Material.PAPER;
                 List<String> rewards = new ArrayList<>();
-                Object rewardObj = map.get("odul-esyalari");
+                Object rewardObj = entry.get("odul-esyalari");
                 if (rewardObj instanceof List<?> rewardList) {
                     for (Object o : rewardList) rewards.add(String.valueOf(o));
                 }
                 quests.add(new QuestDef(id, type, name, description, target, icon, rewards));
             } catch (Exception ex) {
-                plugin.getLogger().warning("Gorev tanimi okunamadi: " + map + " (" + ex.getMessage() + ")");
+                plugin.getLogger().warning("Gorev tanimi okunamadi: " + entry + " (" + ex.getMessage() + ")");
             }
         }
     }
