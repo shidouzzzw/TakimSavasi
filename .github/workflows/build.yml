@@ -1,0 +1,66 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build with Maven
+        id: build
+        run: |
+          set +e
+          mvn -B clean package > build.log 2>&1
+          code=$?
+          echo "exit=$code" >> build.log
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          tail -n 80 build.log
+          exit $code
+
+      - name: Save build log
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin
+          git checkout -B ci-log
+          cp build.log ci-build.log
+          git add ci-build.log
+          git commit -m "ci: derleme kaydi" || true
+          git push -f origin ci-log
+
+      - name: Upload jar artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TakimSavasi-jar
+          path: target/TakimSavasi.jar
+
+      - name: Publish latest release
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Takim Savasi - Son Surum
+          body: |
+            Otomatik derlenen en son TakimSavasi.jar dosyasi.
+            Sunucunun plugins klasorune atin ve sunucuyu yeniden baslatin.
+          files: target/TakimSavasi.jar
+          overwrite_files: true
+          make_latest: true

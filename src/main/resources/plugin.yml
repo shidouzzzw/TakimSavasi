@@ -1,0 +1,33 @@
+name: TakimSavasi\version: '${project.version}'
+main: tr.shidouzzzw.takimsavasi.TakimSavasiPlugin
+api-version: '1.21'
+authors: [shidouzzzw]
+description: Takim savasi, duello, gorev ve takim yonetimi plugin'i
+commands:
+  register:
+    description: Hesap olusturur
+  login:
+    description: Hesaba giris yapar
+  takim:
+    description: Takim menusunu acar
+  warp:
+    description: Takim bolgesine isinlanir
+  topla:
+    description: Takim lideri takimi toplar
+  meydanoku:
+    description: Karsi takimdan birini duelloya cagirir
+  kabul:
+    description: Duello davetini kabul eder
+  reddet:
+    description: Duello davetini reddeder
+  hazir:
+    description: Duello icin hazir oldugunu bildirir
+  yardim:
+    description: Komut listesini gosterir
+  gorev:
+    description: Gunluk gorevleri acar
+  rutbe:
+    description: Takim icinde rutbe verir
+  ts:
+    description: Yonetici komutlari
+    aliases: [takimsavasi, tsa]
